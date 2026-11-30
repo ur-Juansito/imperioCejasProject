@@ -175,6 +175,7 @@ export default function AppointmentCalendar({
               key={`${cell.dateString}-${idx}`}
               type="button"
               onClick={() => onSelectDate(cell.dateString)}
+              aria-current={isToday ? 'date' : undefined}
               className={`calendar-day-cell ${
                 cell.isCurrentMonth ? 'in-month' : 'out-of-month'
               } ${isSelected ? 'is-selected' : ''} ${
@@ -185,6 +186,7 @@ export default function AppointmentCalendar({
               }`}
             >
               <span className="day-number">{cell.dayNumber}</span>
+              {isToday && <span className="today-tag">Hoy</span>}
               {hasAppts && (
                 <div className="appointment-pill-badge">
                   <span className="badge-count">{cell.appointments.length}</span>

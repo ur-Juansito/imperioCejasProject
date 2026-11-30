@@ -545,26 +545,59 @@ td { color: #ddd7c9; }
 }
 
 .calendar-day-cell.is-today {
-  border-color: rgba(212, 175, 55, 0.85);
-  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.4);
+  background: linear-gradient(135deg, #f3dc93 0%, #d4af37 55%, #b58921 100%);
+  border: 1px solid #f7e6ad;
+  color: #14110a;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+  transform: scale(1.03);
+  z-index: 2;
+  opacity: 1;
+}
+
+.calendar-day-cell.is-today:hover {
+  background: linear-gradient(135deg, #f7e4a6 0%, #dfc04d 55%, #c49628 100%);
+  border-color: #fff2c2;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.55);
 }
 
 .calendar-day-cell.is-today .day-number {
-  color: var(--gold-light);
+  color: #14110a;
+  font-weight: 900;
+}
+
+.calendar-day-cell .today-tag {
+  font-size: 9px;
   font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #14110a;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+  line-height: 1.3;
 }
 
-.calendar-day-cell.has-appointments {
-  border-color: rgba(212, 175, 55, 0.45);
-  background: linear-gradient(145deg, #1f1b13, #14120e);
+.calendar-day-cell.is-today .appointment-pill-badge {
+  background: #14110a;
+  color: #f3dc93;
 }
 
-.calendar-day-cell.is-selected {
-  border-color: var(--gold-primary) !important;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), #1d1910) !important;
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.25) !important;
+.calendar-day-cell.is-selected:not(.is-today) {
+  border: 2px solid var(--gold-light) !important;
+  outline: 2px solid rgba(212, 175, 55, 0.45);
+  outline-offset: 1px;
+  background: rgba(212, 175, 55, 0.14) !important;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.35) !important;
   transform: scale(1.03);
-  z-index: 2;
+  z-index: 3;
+}
+
+.calendar-day-cell.is-today.is-selected {
+  outline: 2px solid #fff3c4;
+  outline-offset: 2px;
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.65);
+  z-index: 3;
 }
 
 .calendar-day-cell .day-number {
@@ -770,4 +803,89 @@ td { color: #ddd7c9; }
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.admin-benchmark {
+  grid-column: 1 / -1;
+}
+
+.benchmark-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.benchmark-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 150px;
+}
+
+.benchmark-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.benchmark-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.benchmark-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.metric-card {
+  padding: 14px;
+  border-radius: 10px;
+  background: #12100c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-card.highlight {
+  border-color: rgba(212, 175, 55, 0.6);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), #14110b);
+}
+
+.metric-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.metric-value {
+  font-size: 20px;
+  color: var(--gold-light);
+}
+
+.metric-card small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.benchmark-batches-table {
+  max-height: 240px;
+  overflow-y: auto;
 }

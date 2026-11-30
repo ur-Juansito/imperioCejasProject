@@ -1,6 +1,7 @@
 const express=require('express');
 const router=express.Router();
 const controller=require('../controllers/adminController');
+const benchmarkController=require('../controllers/benchmarkController');
 const {verifyToken}=require('../middlewares/authMiddleware');
 const {checkRole}=require('../middlewares/roleMiddleware');
 router.use(verifyToken,checkRole('ADMIN'));
@@ -9,4 +10,7 @@ router.post('/professionals',controller.createProfessional);
 router.get('/professionals',controller.listProfessionalsStatus);
 router.patch('/professionals/:id/availability',controller.updateProfessionalAvailability);
 router.delete('/users/:id',controller.deleteUser);
+router.get('/benchmark/stats',benchmarkController.getStats);
+router.post('/benchmark/bulk-insert',benchmarkController.bulkInsert);
+router.delete('/benchmark/cleanup',benchmarkController.cleanupBenchmark);
 module.exports=router;

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import api, { getErrorMessage } from '../services/api';
 import PasswordInput from './PasswordInput';
+import DatabaseBenchmarkPanel from './DatabaseBenchmarkPanel';
 
 const emptyForm = { nombre_completo: '', email: '', password: '', especialidad: '' };
 
@@ -128,6 +129,7 @@ export default function AdminPanel({ currentUser }) {
           {!professionals.length&&<tr><td colSpan="4" className="empty-cell">No hay profesionales registrados.</td></tr>}
         </tbody></table></div>
       </div>
+      <DatabaseBenchmarkPanel />
     </section>
   );
 }
