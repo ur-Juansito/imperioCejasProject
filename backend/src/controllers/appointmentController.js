@@ -54,21 +54,23 @@ const getOrCreateClientId = async (executor, user) => {
 const getAllAppointments = async (req, res, next) => {
   try {
     const role = req.user.rol;
-    let where = '';
+    const conditions = ["COALESCE(c.estado, '') <> 'CANCELADA'"];
     let params = [];
 
     if (role === 'CLIENTE') {
       const clientId = await getOrCreateClientId(pool, req.user);
-      where = 'WHERE c.cliente_id = ?';
+      conditions.push('c.cliente_id = ?');
       params = [clientId];
     } else if (role === 'PROFESIONAL') {
       const professionalId = await getProfessionalId(req.user.id);
       if (!professionalId) throw fail('Tu usuario no está vinculado a un perfil profesional. Contacta al administrador.', 403);
-      where = 'WHERE c.profesional_id = ?';
+      conditions.push('c.profesional_id = ?');
       params = [professionalId];
     } else if (role !== 'ADMIN') {
       throw fail('No tienes permiso para consultar las citas', 403);
     }
+
+    const where = `WHERE ${conditions.join(' AND ')}`;
 
     const [appointments] = await pool.query(`
       SELECT c.id, c.cliente_id, c.servicio_id, c.profesional_id,
@@ -282,7 +284,8 @@ const changeAppointmentStatus = async (req, res, next) => {
       if (user.rol === 'PROFESIONAL' && Number(appointment.profesional_usuario_id) !== Number(user.id)) {
         throw fail('No puedes cancelar citas de otro profesional.', 403);
       }
-      nextState = 'CANCELADA';
+      await pool.query('DELETE FROM Citas WHERE id = ?', [id]);
+      return res.json({ success: true, message: 'Cita cancelada y eliminada correctamente.', data: { id: Number(id), deleted: true } });
     } else if (action === 'atendida' || action === 'complete') {
       if (!['ADMIN', 'PROFESIONAL'].includes(user.rol)) throw fail('Sólo un profesional puede finalizar una cita.', 403);
       if (user.rol === 'PROFESIONAL' && Number(appointment.profesional_usuario_id) !== Number(user.id)) {

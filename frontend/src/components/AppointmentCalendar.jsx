@@ -40,7 +40,7 @@ export default function AppointmentCalendar({
   const appointmentsByDate = useMemo(() => {
     const map = {};
     for (const appt of appointments) {
-      if (!appt.fecha) continue;
+      if (!appt.fecha || appt.estado === 'CANCELADA') continue;
       const dateStr = String(appt.fecha).slice(0, 10);
       if (!map[dateStr]) map[dateStr] = [];
       map[dateStr].push(appt);

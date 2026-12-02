@@ -1,32 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api, { getErrorMessage } from '../services/api';
-
-const serviceVisuals = [
-  {
-    match: /ceja/i,
-    label: 'CEJAS',
-    quote: 'La armonía de tu rostro comienza con una mirada definida.',
-    image: 'https://images.unsplash.com/photo-1583001809873-a128495da465?auto=format&fit=crop&w=900&q=85',
-    fallback: 'cejas'
-  },
-  {
-    match: /labio/i,
-    label: 'LABIOS',
-    quote: 'Un toque de color para resaltar tu belleza natural.',
-    image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85',
-    fallback: 'labios'
-  },
-  {
-    match: /ojos|linea|línea/i,
-    label: 'OJOS',
-    quote: 'Realza tu expresión con detalles delicados y elegantes.',
-    image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85',
-    fallback: 'ojos'
-  }
-];
-
-const visualFor = (service, index) =>
-  serviceVisuals.find(item => item.match.test(service.nombre || '')) || serviceVisuals[index % serviceVisuals.length];
+import { getServiceVisual } from '../utils/serviceVisuals';
 
 export default function ServicesSection({ onBook }) {
   const [services, setServices] = useState([]);
@@ -38,7 +12,7 @@ export default function ServicesSection({ onBook }) {
       .catch(err => setError(getErrorMessage(err, 'No se pudieron cargar los tratamientos.')));
   }, []);
 
-  const featuredServices = services.filter(service => /ceja|labio|ojos|línea|linea/i.test(service.nombre || ''));
+  const featuredServices = services.filter(service => /ceja|labio|ojos|l[ií]nea|capilar|remoci[oó]n|l[aá]ser/i.test(service.nombre || ''));
 
   return (
     <section className="services-section" id="servicios">
@@ -54,7 +28,7 @@ export default function ServicesSection({ onBook }) {
 
       <div className="service-grid">
         {featuredServices.map((service, index) => {
-          const visual = visualFor(service, index);
+          const visual = getServiceVisual(service, index);
           return (
             <article className="service-card" key={service.id}>
               <div className={`service-image service-image-${visual.fallback}`}>
